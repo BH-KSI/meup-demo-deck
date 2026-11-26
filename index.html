@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MeUP AI Course Factory · Демо 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0fdf4;
+    --ink: #262626;
+    --muted: #5b6660;
+    --line: #cfe6d8;
+    --card: #ffffff;
+    --green: #10b981;
+    --green-soft: #d6f5e8;
+    --blue: #3b82f6;
+    --blue-soft: #dfeafe;
+    --orange: #f57f17;
+    --orange-soft: #fde6cf;
+    --yellow: #ffd749;
+    --sans: "Montserrat", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #1d2622; overflow: hidden; }
+  body { font-family: var(--sans); color: var(--ink); }
+
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform-origin: center center;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    background: var(--bg);
+    display: none;
+    padding: 0 64px;
+    overflow: hidden;
+  }
+  .slide.on { display: block; }
+
+  /* Рейка чотирьох кроків */
+  .rail {
+    position: absolute; left: 64px; right: 64px; top: 22px; height: 30px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+  }
+  .rail .step {
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border: 1.5px solid var(--line); border-radius: 999px;
+    background: var(--card); white-space: nowrap;
+  }
+  .rail .step b {
+    font-family: var(--mono); font-weight: 700; color: var(--ink);
+  }
+  .rail .step.on { background: var(--green); border-color: var(--green); color: var(--ink); }
+  .rail .arrow { color: #9fbfae; }
+  .rail .crit {
+    margin-left: auto; font-family: var(--mono); font-weight: 500; font-size: 12px;
+    color: var(--muted); text-align: right; white-space: nowrap;
+  }
+
+  h1 {
+    position: absolute; left: 64px; right: 64px; top: 74px;
+    font-size: 38px; line-height: 1.16; font-weight: 700; letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .body { position: absolute; left: 64px; right: 64px; top: 190px; bottom: 64px; }
+
+  .foot {
+    position: absolute; left: 64px; right: 64px; bottom: 18px; height: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; color: var(--muted); font-weight: 500;
+  }
+  .foot .num { font-family: var(--mono); }
+  .foot .logo { font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
+
+  p, li { font-size: 24px; line-height: 1.34; }
+  ul { list-style: none; }
+  .small { font-size: 18px; line-height: 1.35; color: var(--muted); }
+  .cols { display: grid; gap: 24px; height: 100%; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .card {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 22px 24px;
+  }
+  .card h2 {
+    font-size: 15px; font-family: var(--mono); font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; display: inline-block; padding: 5px 12px; border-radius: 8px;
+    margin-bottom: 16px; color: var(--ink);
+  }
+  .card.g { border-color: var(--green); } .card.g h2 { background: var(--green); }
+  .card.b { border-color: var(--blue); }  .card.b h2 { background: var(--blue-soft); border: 1.5px solid var(--blue); }
+  .card.o { border-color: var(--orange); } .card.o h2 { background: var(--orange); }
+  .card li { font-size: 21px; line-height: 1.3; padding-left: 20px; position: relative; margin-bottom: 11px; }
+  .card li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+  .card li span { color: var(--muted); font-size: 17px; }
+
+  /* Заглушка: маркер методології MeUP */
+  .todo {
+    border: 2px dashed var(--blue); border-radius: 14px; background: var(--blue-soft);
+    padding: 14px 18px; font-size: 19px; line-height: 1.32;
+  }
+  .todo::before {
+    content: "ПОТРІБНО ЗАПОВНИТИ"; display: block;
+    font-family: var(--mono); font-weight: 700; font-size: 13px; letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .todo.inline { padding: 6px 10px; font-size: 16px; border-radius: 9px; }
+  .todo.inline::before { display: none; }
+  .tag {
+    display: inline-block; font-family: var(--mono); font-weight: 700; font-size: 13px;
+    letter-spacing: 0.04em; padding: 4px 10px; border-radius: 7px; background: var(--yellow);
+  }
+
+  /* 1. Титул */
+  .title-slide .over { position: absolute; left: 64px; top: 150px; font-size: 20px; font-weight: 600; color: var(--muted); }
+  .title-slide .name { position: absolute; left: 64px; top: 192px; font-size: 76px; font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; }
+  .title-slide .name em { font-style: normal; color: var(--green); }
+  .title-slide .line { position: absolute; left: 64px; top: 372px; width: 760px; font-size: 30px; line-height: 1.25; font-weight: 500; }
+  .title-slide .meta { position: absolute; left: 64px; bottom: 84px; font-size: 19px; line-height: 1.5; color: var(--muted); }
+  .title-slide .meta b { color: var(--ink); font-weight: 600; }
+  .title-slide .badge {
+    position: absolute; right: 64px; top: 150px; width: 250px; padding: 24px;
+    background: var(--green); border-radius: 22px;
+  }
+  .title-slide .badge .d { font-family: var(--mono); font-weight: 700; font-size: 15px; letter-spacing: 0.05em; }
+  .title-slide .badge .n { font-size: 60px; font-weight: 700; line-height: 1.05; margin: 6px 0; }
+  .title-slide .badge .t { font-size: 18px; font-weight: 600; }
+
+  /* 2. Проблема */
+  .chain { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 22px 0 6px; }
+  .chain span { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 16px; font-size: 21px; font-weight: 600; }
+  .chain i { font-style: normal; color: #9fbfae; font-size: 22px; }
+  .who { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .who div { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .who b { display: block; font-size: 21px; margin-bottom: 4px; }
+  .who span { font-size: 17px; color: var(--muted); line-height: 1.3; display: block; }
+
+  /* 3. Схема */
+  .flow { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; align-items: stretch; height: 334px; }
+  .flow .ar { display: flex; align-items: center; justify-content: center; font-size: 28px; color: #9fbfae; }
+  .node { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; position: relative; }
+  .node .k { font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--muted); }
+  .node h3 { font-size: 21px; line-height: 1.18; margin: 6px 0 10px; min-height: 75px; }
+  .node dl { font-size: 16px; line-height: 1.32; }
+  .node dt { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0.05em; color: var(--muted); margin-top: 8px; }
+  .node .human {
+    position: absolute; right: -14px; top: -16px; width: 62px; height: 62px; border-radius: 50%;
+    border: 3px solid var(--blue); background: var(--card);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: var(--mono); font-weight: 700; font-size: 11px; line-height: 1.1;
+  }
+  .under { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+  .under p { font-size: 20px; line-height: 1.3; }
+  .under b { font-weight: 700; }
+
+  /* 6. Таблиця критеріїв */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; }
+  th { font-family: var(--mono); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; text-align: left; padding: 11px 14px; background: var(--green-soft); }
+  td { font-size: 18px; line-height: 1.26; padding: 11px 14px; border-top: 1.5px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 700; font-size: 19px; }
+  td .small { font-size: 15px; }
+  .crit-grid { display: grid; grid-template-columns: 1fr 340px; gap: 22px; height: 100%; }
+  .ready { padding: 18px 20px; }
+  .ready li { font-size: 18px; margin-bottom: 10px; }
+  .ready li::before { top: 9px; }
+
+  /* 7. План */
+  .sprint { padding: 18px 22px; }
+  .sprint .when { font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--muted); }
+  .sprint h3 { font-size: 24px; margin: 4px 0 12px; line-height: 1.2; }
+  .ms { display: grid; grid-template-columns: 74px 1fr; row-gap: 8px; column-gap: 12px; font-size: 18px; line-height: 1.28; }
+  .ms b { font-family: var(--mono); font-weight: 700; font-size: 16px; padding-top: 1px; }
+  .done { margin-bottom: 16px; font-size: 19px; line-height: 1.35; }
+  .done b { font-weight: 700; }
+
+  /* 8. Ризики */
+  .risk { padding: 18px 20px; display: flex; flex-direction: column; }
+  .risk h3 { font-size: 23px; line-height: 1.2; margin-bottom: 10px; }
+  .risk p { font-size: 18px; line-height: 1.32; color: var(--muted); margin-bottom: 14px; }
+  .risk .todo { margin-top: auto; }
+
+  /* Запасні */
+  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; height: 100%; }
+  .roles .card li { font-size: 18px; margin-bottom: 7px; }
+  .roles .card li::before { top: 9px; }
+  .roles .met { margin-top: 12px; font-size: 16px; color: var(--muted); line-height: 1.3; }
+
+  /* Панель керування: не друкується */
+  #hud {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 34px; padding: 0 14px;
+    display: flex; align-items: center; gap: 16px;
+    font: 500 13px var(--mono); color: #c9d8d0; background: rgba(0,0,0,.55);
+    opacity: 0; transition: opacity .2s;
+  }
+  body:hover #hud { opacity: 1; }
+  #hud button { font: inherit; color: inherit; background: none; border: 1px solid #5d6d65; border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+  #hud #timer.over { color: var(--orange); }
+  #hud .sp { margin-left: auto; }
+
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { height: auto; overflow: visible; background: none; }
+    #hud { display: none; }
+    #stage { position: static; transform: none !important; width: auto; height: auto; }
+    .slide { display: block; position: relative; width: 1280px; height: 720px; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- 1. Титул -->
+  <section class="slide title-slide">
+    <div class="over">KSE Agentic AI School · проєкт P3</div>
+    <div class="name">MeUP <em>AI Course</em><br>Factory</div>
+    <div class="line">Агенти, що готують медичний курс до зйомки: від матеріалів лікаря до відео розділу.</div>
+    <div class="badge">
+      <div class="d">ДЕМО 1 з 3</div>
+      <div class="n">28.11</div>
+      <div class="t">Межі MVP, план, критерії успіху</div>
+    </div>
+    <div class="meta">
+      <b>Команда:</b> Daria Ukshe · Bohdan Hirianskyi · Vitalii Bydzan<br>
+      <b>Product Owner:</b> Дмитро Жданов, MeUP
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">1 / 8</span><span class="logo">MeUP</span></div>
+  </section>
+
+  <!-- 2. Проблема -->
+  <section class="slide">
+    <div class="rail">
+      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="crit">критерій: рішення і межі MVP</div>
+    </div>
+    <h1>Кожен новий курс MeUP збирають вручну з нуля</h1>
+    <div class="body">
+      <p>Щоб перетворити досвід хірурга на курс, методолог щоразу проходить той самий шлях:</p>
+      <div class="chain">
+        <span>джерела</span><i>→</i><span>логіка курсу</span><i>→</i><span>презентація</span><i>→</i><span>сценарій</span><i>→</i><span>зйомка</span><i>→</i><span>монтаж</span>
+      </div>
+      <p class="small">Новий курс і новий лектор потребують стільки ж ручної праці, тому MeUP не може масштабуватись.</p>
+      <div class="who">
+        <div><b>Методолог MeUP</b><span>збирає курс і веде лектора</span></div>
+        <div><b>Лікар-експерт</b><span>дає матеріали і перевіряє медичний зміст</span></div>
+        <div class="todo">Базова лінія: скільки часу й ітерацій забирає ручне створення курсу. Дмитро Жданов.</div>
+      </div>
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">2 / 8</span><span class="logo">MeUP</span></div>
+  </section>
+
+  <!-- 3. Рішення: чотири кроки -->
+  <section class="slide">
+    <div class="rail">
+      <div class="step on"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
+      <div class="step on"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
+      <div class="step on"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
+      <div class="step on"><b>4</b>Запис → відео</div>
+      <div class="crit">критерій: рішення і межі MVP</div>
+    </div>
+    <h1>Чотири кроки від матеріалів лікаря до відео, і лікар у циклі</h1>
+    <div class="body">
+      <div class="flow">
+        <div class="node">
+          <div class="k">КРОК 1</div>
+          <h3>Матеріали → каркас курсу</h3>
+          <dl><dt>ВХІД</dt><dd>Опис курсу, матеріали лікаря, методологія MeUP</dd>
+              <dt>ВИХІД</dt><dd>Чернетка каркасу, кожне твердження з джерелом</dd></dl>
+        </div>
+        <div class="ar">→</div>
+        <div class="node">
+          <div class="human">ЛІКАР</div>
+          <div class="k">КРОК 2</div>
+          <h3>Правки лікаря → оновлений каркас</h3>
+          <dl><dt>ВХІД</dt><dd>Коментарі та інтерв'ю з лектором</dd>
+              <dt>ВИХІД</dt><dd>Каркас, який лікар погодив</dd></dl>
+        </div>
+        <div class="ar">→</div>
+        <div class="node">
+          <div class="human">ЛІКАР</div>
+          <div class="k">КРОК 3</div>
+          <h3>Презентація і сценарій</h3>
+          <dl><dt>ВХІД</dt><dd>Погоджені картки слайдів</dd>
+              <dt>ВИХІД</dt><dd>Слайди на шаблоні MeUP і сценарій лектора</dd></dl>
+        </div>
+        <div class="ar">→</div>
+        <div class="node">
+          <div class="k">КРОК 4</div>
+          <h3>Запис → відео розділу</h3>
+          <dl><dt>ВХІД</dt><dd>Один запис з усіма дублями</dd>
+              <dt>ВИХІД</dt><dd>Транскрипція → план склейки → відео</dd></dl>
+        </div>
+      </div>
+      <div class="under">
+        <p><b>MeUP будує, лектор валідує.</b> Лікар реагує на готову чернетку, а не відповідає на анкету.</p>
+        <div class="todo">Чернетка архітектури: агенти, оркестрація, стан. Daria Ukshe.</div>
+      </div>
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">3 / 8</span><span class="logo">MeUP</span></div>
+  </section>
+
+  <!-- 4. Межі MVP -->
+  <section class="slide">
+    <div class="rail">
+      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="crit">критерій: рішення і межі MVP</div>
+    </div>
+    <h1>MVP — один розділ курсу L4, а не весь курс</h1>
+    <div class="body">
+      <div class="cols c2">
+        <div class="card g">
+          <h2>Входить у MVP</h2>
+          <ul>
+            <li>Усі чотири кроки на одному розділі</li>
+            <li>Кейс: курс L4, складні ацетабулярні дефекти</li>
+            <li>Джерело або погодження лікаря для кожного медичного твердження</li>
+            <li>Журнал правок лектора: стара версія не стирається</li>
+            <li>Запуск за runbook людиною поза командою</li>
+          </ul>
+        </div>
+        <div class="card o">
+          <h2>Не входить</h2>
+          <ul>
+            <li>Увесь курс L4</li>
+            <li>Кадри з хірургічного відео в слайдах автоматично</li>
+            <li>Автоматизація зйомки</li>
+            <li>Власний дизайн <span>· беремо шаблон MeUP</span></li>
+            <li>Розміщення відео на платформі <span>· Product Owner вручну</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">ЧЕРНЕТКА: межі ще не ухвалені командою</span></span><span class="num">4 / 8</span><span class="logo">MeUP</span></div>
+  </section>
+
+  <!-- 5. Входи і залежності -->
+  <section class="slide">
+    <div class="rail">
+      <div class="step on"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="crit">критерії: межі MVP · план</div>
+    </div>
+    <h1>Методологія і каркас уже є, бракує матеріалів лікаря</h1>
+    <div class="body">
+      <div class="cols c3">
+        <div class="card g">
+          <h2>Є</h2>
+          <ul>
+            <li>Методологія MeUP v0.1 <span>· на рев'ю команди</span></li>
+            <li>Ядро курсу L4 v0.1 <span>· не затверджене лікарем</span></li>
+            <li>Курс-донор і приклад презентації MeUP</li>
+            <li>Опис 18 артефактів конвеєра</li>
+          </ul>
+        </div>
+        <div class="card b">
+          <h2>У роботі</h2>
+          <ul>
+            <li>Інтерв'ю з лікарями</li>
+            <li>Критерії успіху v0.2</li>
+            <li>Чернетка архітектури</li>
+          </ul>
+          <div class="todo" style="margin-top:14px">Повний реєстр входів і залежностей. Vitalii Bydzan.</div>
+        </div>
+        <div class="card o">
+          <h2>Бракує</h2>
+          <ul>
+            <li>Стенограм інтерв'ю з лектором</li>
+            <li>Фото, 3D-даних і клінічних випадків</li>
+            <li>Другого набору даних для перевірки</li>
+            <li>Прав на статті та відео операцій</li>
+            <li>Дати зйомки з лектором</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">5 / 8</span><span class="logo">MeUP</span></div>
+  </section>
+
+  <!-- 6. Критерії успіху -->
+  <section class="slide">
+    <div class="rail">
+      <div class="step on"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
+      <div class="step on"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
+      <div class="step on"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
+      <div class="step on"><b>4</b>Запис → відео</div>
+      <div class="crit">критерій: вимірювані критерії успіху</div>
+    </div>
+    <h1>Успіх міряємо чотирма числами, по одному на кожну роль</h1>
+    <div class="body" style="top:184px">
+      <div class="crit-grid">
+        <table>
+          <tr><th>Метрика</th><th>Власник</th><th>Базова лінія</th><th>Ціль</th></tr>
+          <tr>
+            <td>Частка правок лектора</td>
+            <td>Агенти знань</td>
+            <td><div class="todo inline">перший прогін</div></td>
+            <td><div class="todo inline">ціль</div></td>
+          </tr>
+          <tr>
+            <td>Час циклу і вартість запуску</td>
+            <td>Архітектура</td>
+            <td>вручну «дні чи тижні» <div class="todo inline" style="margin-top:6px">виміряти</div></td>
+            <td><div class="todo inline">ціль</div></td>
+          </tr>
+          <tr>
+            <td>Швидкість відповіді лікарів</td>
+            <td>Product Owner</td>
+            <td><div class="todo inline">з інтерв'ю</div></td>
+            <td><div class="todo inline">ціль</div></td>
+          </tr>
+          <tr>
+            <td>Частка браку в монтажі</td>
+            <td>Медіа-конвеєр</td>
+            <td><div class="todo inline">ручний монтаж</div></td>
+            <td><div class="todo inline">ціль</div></td>
+          </tr>
+        </table>
+        <div class="card g ready">
+          <h2>MVP готовий, коли</h2>
+          <ul>
+            <li>кожне медичне твердження має джерело або погодження лікаря</li>
+            <li>система працює на двох наборах даних, і людина поза командою запускає її за runbook</li>
+            <li>відео прийняте Product Owner без ручного монтажу</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">КРИТЕРІЇ v0.1: не прийняті, чекаємо v0.2</span></span><span class="num">6 / 8</span><span class="logo">MeUP</span></div>
+  </section>
+
+  <!-- 7. План на два спринти -->
+  <section class="slide">
+    <div class="rail">
+      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="crit">критерій: план на два спринти</div>
+    </div>
+    <h1>До 12.12 — основний цикл наживо, до фіналу — відео розділу</h1>
+    <div class="body" style="top:186px">
+      <p class="done"><b>Зроблено:</b> методологія v0.1, ядро L4 v0.1, опис 18 артефактів, критерії успіху v0.1.</p>
+      <div class="cols c2" style="height:auto">
+        <div class="card sprint">
+          <div class="when">СПРИНТ 1 · 29.11 – 12.12</div>
+          <h3>Кроки 1–2: каркас із джерелами, погоджений лікарем</h3>
+          <div class="ms">
+            <b>05.12</b><span>база знань розділу</span>
+            <b>08.12</b><span>каркас погоджено лікарем</span>
+            <b>10.12</b><span>перші цифри, цілі метрик зафіксовано</span>
+            <b>12.12</b><span>друге демо: цикл наживо</span>
+          </div>
+        </div>
+        <div class="card sprint">
+          <div class="when">СПРИНТ 2 · 13.12 – ≈ 09.01</div>
+          <h3>Кроки 3–4: презентація, зйомка, автомонтаж</h3>
+          <div class="ms">
+            <b>22.12</b><span>презентація і сценарій</span>
+            <b>23.12</b><span>зйомка тестового розділу</span>
+            <b>02.01</b><span>змонтоване відео</span>
+            <b>06.01</b><span>runbook і передача</span>
+          </div>
+        </div>
+      </div>
+      <div class="todo" style="margin-top:16px">Відповідальні за віхи і критичний шлях. Дмитро Жданов. Дати взяті з бази етапів, план командою ще не затверджений.</div>
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">7 / 8</span><span class="logo">MeUP</span></div>
+  </section>
+
+  <!-- 8. Ризики -->
+  <section class="slide">
+    <div class="rail">
+      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="crit">критерії: план · ясність</div>
+    </div>
+    <h1>Три ризики і як ми їх знімаємо</h1>
+    <div class="body">
+      <div class="cols c3">
+        <div class="card o risk">
+          <h3>Час лектора</h3>
+          <p>Два погодження і зйомка залежать від однієї людини; дата зйомки ще не узгоджена.</p>
+          <div class="todo">Як знімаємо і хто відповідає.</div>
+        </div>
+        <div class="card o risk">
+          <h3>Права на матеріали</h3>
+          <p>Права на платні статті, відео операцій і матеріали пацієнтів не з'ясовані.</p>
+          <div class="todo">Як знімаємо і хто відповідає.</div>
+        </div>
+        <div class="card o risk">
+          <h3>Немає базової лінії</h3>
+          <p>Ручний процес не виміряний, тому цілі метрик поки не зафіксовані.</p>
+          <div class="todo">Як знімаємо і хто відповідає.</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">КАНДИДАТИ з відкритих питань, не затверджено</span></span><span class="num">8 / 8</span><span class="logo">MeUP</span></div>
+  </section>
+
+  <!-- Z1. Запасний: артефакти за ролями -->
+  <section class="slide">
+    <div class="rail">
+      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="crit">запасний · для питань</div>
+    </div>
+    <h1>18 артефактів конвеєра: у кожного одна роль-власник</h1>
+    <div class="body" style="top:150px">
+      <div class="roles">
+        <div class="card">
+          <h2 style="background:var(--green-soft)">Агенти знань</h2>
+          <ul>
+            <li>База знань розділу</li><li>Ядро курсу</li><li>Карта збірки</li>
+            <li>Питання до лектора</li><li>Синтез інтерв'ю</li><li>Семантика розділу</li>
+            <li>Перелік потрібних матеріалів</li><li>Правила для агентів</li><li>Набір для оцінки</li>
+          </ul>
+          <div class="met">Метрика: частка правок лектора</div>
+        </div>
+        <div class="card">
+          <h2 style="background:var(--green-soft)">Архітектура</h2>
+          <ul>
+            <li>Журнал рішень і реєстр тверджень</li><li>Звіт запуску</li><li>Runbook</li>
+          </ul>
+          <div class="met">Метрика: час циклу і вартість запуску</div>
+        </div>
+        <div class="card">
+          <h2 style="background:var(--green-soft)">Медіа-конвеєр</h2>
+          <ul>
+            <li>Презентація</li><li>Сценарій лектора</li><li>Запис зйомки</li>
+            <li>Транскрипція з таймкодами</li><li>План склейки</li><li>Відео розділу</li>
+          </ul>
+          <div class="met">Метрика: частка браку в монтажі</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">Z1</span><span class="logo">MeUP</span></div>
+  </section>
+
+  <!-- Z2. Запасний: медіа-частина -->
+  <section class="slide">
+    <div class="rail">
+      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
+      <div class="step on"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
+      <div class="step on"><b>4</b>Запис → відео</div>
+      <div class="crit">запасний · для питань</div>
+    </div>
+    <h1>Медіа-частина: лектор говорить як зручно, монтує агент</h1>
+    <div class="body">
+      <div class="flow" style="height:230px">
+        <div class="node">
+          <div class="k">ЗАПИС</div>
+          <h3 style="min-height:56px">Один потік з OBS</h3>
+          <dl><dd>Слайди з екрана, лектор у кружечку, звук; усі дублі в одному файлі</dd></dl>
+        </div>
+        <div class="ar">→</div>
+        <div class="node">
+          <div class="k">ТРАНСКРИПЦІЯ</div>
+          <h3 style="min-height:56px">Текст із таймкодами</h3>
+          <dl><dd>Час кожної фрази; слайд іде разом із фразою</dd></dl>
+        </div>
+        <div class="ar">→</div>
+        <div class="node">
+          <div class="k">ПЛАН СКЛЕЙКИ</div>
+          <h3 style="min-height:56px">Що беремо, що ріжемо</h3>
+          <dl><dd>Рішення щодо кожного фрагмента і найкращого дубля</dd></dl>
+        </div>
+        <div class="ar">→</div>
+        <div class="node">
+          <div class="k">ВІДЕО</div>
+          <h3 style="min-height:56px">Розділ курсу</h3>
+          <dl><dd>Приймає Product Owner, без ручного монтажу</dd></dl>
+        </div>
+      </div>
+      <div class="under">
+        <p><b>Лектор не готується до зйомки.</b> Запнувся — каже ще раз; сценарій рекомендаційний.</p>
+        <div class="todo">Чи потрібне маркування фрагментів: сторінка дзвінка і опис артефактів розходяться. Bohdan Hirianskyi.</div>
+      </div>
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">Z2</span><span class="logo">MeUP</span></div>
+  </section>
+
+</div>
+
+<div id="hud">
+  <span id="pos">1 / 10</span>
+  <span id="timer">5:00</span>
+  <button id="tbtn" type="button">T · таймер</button>
+  <button id="fbtn" type="button">F · на весь екран</button>
+  <span class="sp">← → · пробіл · P друк у PDF</span>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var pos = document.getElementById('pos');
+  var timerEl = document.getElementById('timer');
+  var i = 0, left = 300, tick = null;
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (el, k) { el.classList.toggle('on', k === i); });
+    pos.textContent = (i + 1) + ' / ' + slides.length;
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function fmt(t) {
+    var a = Math.abs(t), m = Math.floor(a / 60), s = a % 60;
+    return (t < 0 ? '+' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function toggleTimer() {
+    if (tick) { clearInterval(tick); tick = null; left = 300; timerEl.classList.remove('over'); timerEl.textContent = fmt(left); return; }
+    tick = setInterval(function () {
+      left -= 1;
+      timerEl.textContent = fmt(left);
+      timerEl.classList.toggle('over', left < 0);
+    }, 1000);
+  }
+  function full() {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); show(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(i - 1); }
+    else if (k === 'Home') { show(0); }
+    else if (k === 'End') { show(slides.length - 1); }
+    else if (k === 't' || k === 'T' || k === 'е' || k === 'Е') { toggleTimer(); }
+    else if (k === 'f' || k === 'F' || k === 'а' || k === 'А') { full(); }
+    else if (k === 'p' || k === 'P' || k === 'з' || k === 'З') { window.print(); }
+  });
+  stage.addEventListener('click', function (e) {
+    show(i + (e.clientX < window.innerWidth / 3 ? -1 : 1));
+  });
+  document.getElementById('tbtn').addEventListener('click', toggleTimer);
+  document.getElementById('fbtn').addEventListener('click', full);
+  window.addEventListener('resize', fit);
+
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>
