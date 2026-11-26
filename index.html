@@ -176,8 +176,12 @@
   .sprint { padding: 18px 22px; }
   .sprint .when { font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--muted); }
   .sprint h3 { font-size: 24px; margin: 4px 0 12px; line-height: 1.2; }
-  .ms { display: grid; grid-template-columns: 74px 1fr; row-gap: 8px; column-gap: 12px; font-size: 18px; line-height: 1.28; }
+  .ms { display: grid; grid-template-columns: 62px 1fr auto; row-gap: 8px; column-gap: 12px; font-size: 18px; line-height: 1.28; }
   .ms b { font-family: var(--mono); font-weight: 700; font-size: 16px; padding-top: 1px; }
+  .ms i { font-style: normal; font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 4px; text-align: right; }
+  .fix { margin-top: auto; background: var(--green-soft); border-radius: 12px; padding: 12px 14px; font-size: 18px; line-height: 1.3; }
+  .fix::before { content: "ЯК ЗНІМАЄМО"; display: block; font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0.05em; margin-bottom: 5px; }
+  .vs li { font-size: 20px; }
   .done { margin-bottom: 16px; font-size: 19px; line-height: 1.35; }
   .done b { font-weight: 700; }
 
@@ -224,7 +228,7 @@
     <div class="name">MeUP <em>AI Course</em><br>Factory</div>
     <div class="line">Агенти, що готують медичний курс до зйомки: від матеріалів лікаря до відео розділу.</div>
     <div class="badge">
-      <div class="d">ДЕМО 1 з 3</div>
+      <div class="d">ДЕМО 1 з 3 · 10:00</div>
       <div class="n">28.11</div>
       <div class="t">Межі MVP, план, критерії успіху</div>
     </div>
@@ -250,12 +254,13 @@
       <div class="chain">
         <span>джерела</span><i>→</i><span>логіка курсу</span><i>→</i><span>презентація</span><i>→</i><span>сценарій</span><i>→</i><span>зйомка</span><i>→</i><span>монтаж</span>
       </div>
-      <p class="small">Новий курс і новий лектор потребують стільки ж ручної праці, тому MeUP не може масштабуватись.</p>
+      <p class="small">Користувачі: методолог MeUP, який збирає курс, і лікар-експерт, який дає матеріали та перевіряє зміст.</p>
       <div class="who">
-        <div><b>Методолог MeUP</b><span>збирає курс і веде лектора</span></div>
-        <div><b>Лікар-експерт</b><span>дає матеріали і перевіряє медичний зміст</span></div>
-        <div class="todo">Базова лінія: скільки часу й ітерацій забирає ручне створення курсу. Дмитро Жданов.</div>
+        <div><b>Тижні або місяці</b><span>стільки лікарі готують одну презентацію, за їхніми словами</span></div>
+        <div><b>Дехто не починає взагалі</b><span>частина лікарів не створює навчальний контент через трудомісткість</span></div>
+        <div class="todo">Виміряна базова лінія ручного створення курсу. Дмитро Жданов.</div>
       </div>
+      <p class="small" style="margin-top:16px">Джерело: чотири інтерв'ю з лікарями 26.11. Це переказ розмов, а не вимірювання.</p>
     </div>
     <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">2 / 8</span><span class="logo">MeUP</span></div>
   </section>
@@ -344,7 +349,7 @@
         </div>
       </div>
     </div>
-    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">ЧЕРНЕТКА: межі ще не ухвалені командою</span></span><span class="num">4 / 8</span><span class="logo">MeUP</span></div>
+    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">4 КРОКИ визначив Product Owner 26.11, чекаємо «+» команди</span></span><span class="num">4 / 8</span><span class="logo">MeUP</span></div>
   </section>
 
   <!-- 5. Входи і залежності -->
@@ -366,12 +371,13 @@
             <li>Ядро курсу L4 v0.1 <span>· не затверджене лікарем</span></li>
             <li>Курс-донор і приклад презентації MeUP</li>
             <li>Опис 18 артефактів конвеєра</li>
+            <li>Чотири інтерв'ю з лікарями</li>
           </ul>
         </div>
         <div class="card b">
           <h2>У роботі</h2>
           <ul>
-            <li>Інтерв'ю з лікарями</li>
+            <li>Синтез чотирьох інтерв'ю</li>
             <li>Критерії успіху v0.2</li>
             <li>Чернетка архітектури</li>
           </ul>
@@ -461,24 +467,24 @@
           <div class="when">СПРИНТ 1 · 29.11 – 12.12</div>
           <h3>Кроки 1–2: каркас із джерелами, погоджений лікарем</h3>
           <div class="ms">
-            <b>05.12</b><span>база знань розділу</span>
-            <b>08.12</b><span>каркас погоджено лікарем</span>
-            <b>10.12</b><span>перші цифри, цілі метрик зафіксовано</span>
-            <b>12.12</b><span>друге демо: цикл наживо</span>
+            <b>05.12</b><span>база знань розділу</span><i>Агенти знань</i>
+            <b>08.12</b><span>каркас погоджено лікарем</span><i>Агенти знань, PO</i>
+            <b>10.12</b><span>перші цифри, цілі метрик</span><i>Агенти знань</i>
+            <b>12.12</b><span>друге демо: цикл наживо</span><i>Архітектура</i>
           </div>
         </div>
         <div class="card sprint">
           <div class="when">СПРИНТ 2 · 13.12 – ≈ 09.01</div>
           <h3>Кроки 3–4: презентація, зйомка, автомонтаж</h3>
           <div class="ms">
-            <b>22.12</b><span>презентація і сценарій</span>
-            <b>23.12</b><span>зйомка тестового розділу</span>
-            <b>02.01</b><span>змонтоване відео</span>
-            <b>06.01</b><span>runbook і передача</span>
+            <b>22.12</b><span>презентація і сценарій</span><i>Медіа-конвеєр</i>
+            <b>23.12</b><span>зйомка тестового розділу</span><i>PO, Медіа-конвеєр</i>
+            <b>02.01</b><span>змонтоване відео</span><i>Медіа-конвеєр</i>
+            <b>06.01</b><span>runbook і передача</span><i>Архітектура</i>
           </div>
         </div>
       </div>
-      <div class="todo" style="margin-top:16px">Відповідальні за віхи і критичний шлях. Дмитро Жданов. Дати взяті з бази етапів, план командою ще не затверджений.</div>
+      <div class="todo" style="margin-top:16px">Критичний шлях, чернетка: погодження каркаса лікарем 08.12 → презентація 22.12 → зйомка 23.12. Підтвердити план і дату зйомки. Дмитро Жданов.</div>
     </div>
     <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">7 / 8</span><span class="logo">MeUP</span></div>
   </section>
@@ -496,23 +502,23 @@
     <div class="body">
       <div class="cols c3">
         <div class="card o risk">
-          <h3>Час лектора</h3>
-          <p>Два погодження і зйомка залежать від однієї людини; дата зйомки ще не узгоджена.</p>
-          <div class="todo">Як знімаємо і хто відповідає.</div>
+          <h3>Хибні медичні твердження</h3>
+          <p>Помиляються і модель, і самі публікації: посилання на джерело ще не робить твердження правильним.</p>
+          <div class="fix">Шар походження для кожного твердження і погодження лікаря.</div>
         </div>
         <div class="card o risk">
-          <h3>Права на матеріали</h3>
-          <p>Права на платні статті, відео операцій і матеріали пацієнтів не з'ясовані.</p>
-          <div class="todo">Як знімаємо і хто відповідає.</div>
+          <h3>Лікар потоне в перевірках</h3>
+          <p>Якщо перевіряти довше, ніж писати самому, цінності немає.</p>
+          <div class="fix">Міряємо сумарний час лікаря разом із правками і контролем.</div>
         </div>
         <div class="card o risk">
-          <h3>Немає базової лінії</h3>
-          <p>Ручний процес не виміряний, тому цілі метрик поки не зафіксовані.</p>
-          <div class="todo">Як знімаємо і хто відповідає.</div>
+          <h3>Завеликий обсяг</h3>
+          <p>Великі презентації та повністю автоматичний монтаж не вмістяться у два спринти.</p>
+          <div class="fix">Малий тест на 3–5 джерелах, монтаж спершу за правилами, потім масштабуємо.</div>
         </div>
       </div>
     </div>
-    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">КАНДИДАТИ з відкритих питань, не затверджено</span></span><span class="num">8 / 8</span><span class="logo">MeUP</span></div>
+    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">ІЗ ЗУСТРІЧІ 26.11: власники ризиків не призначені</span></span><span class="num">8 / 8</span><span class="logo">MeUP</span></div>
   </section>
 
   <!-- Z1. Запасний: артефакти за ролями -->
@@ -565,7 +571,7 @@
       <div class="step on"><b>4</b>Запис → відео</div>
       <div class="crit">запасний · для питань</div>
     </div>
-    <h1>Медіа-частина: лектор говорить як зручно, монтує агент</h1>
+    <h1>Медіа-частина: монтаж за текстом і таймкодами, а не за кадром</h1>
     <div class="body">
       <div class="flow" style="height:230px">
         <div class="node">
@@ -593,11 +599,46 @@
         </div>
       </div>
       <div class="under">
-        <p><b>Лектор не готується до зйомки.</b> Запнувся — каже ще раз; сценарій рекомендаційний.</p>
-        <div class="todo">Чи потрібне маркування фрагментів: сторінка дзвінка і опис артефактів розходяться. Bohdan Hirianskyi.</div>
+        <p><b>Спочатку правила.</b> Команди «стоп / старт» і таймкоди; орієнтир — слова лікаря.</p>
+        <p><b>Далі експеримент.</b> Агент сам знаходить повтори, обірвані думки і невдалі дублі. Чи це вийде, ще не знаємо.</p>
       </div>
     </div>
     <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">Z2</span><span class="logo">MeUP</span></div>
+  </section>
+
+  <!-- Z3. Запасний: відмінність від чату -->
+  <section class="slide">
+    <div class="rail">
+      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="crit">запасний · для питань</div>
+    </div>
+    <h1>Чим конвеєр відрізняється від роботи в чаті</h1>
+    <div class="body">
+      <div class="cols c2">
+        <div class="card o vs">
+          <h2>Сьогодні: вручну в чатах</h2>
+          <ul>
+            <li>Літературу завантажують у проєкт чату і аналізують окремими запитами</li>
+            <li>Карти семантики і ядро курсу зводять вручну</li>
+            <li>Кожен слайд доводять окремо, щоб зберегти вигляд</li>
+            <li>Лікар перечитує і перевіряє весь текст сам</li>
+          </ul>
+        </div>
+        <div class="card g vs">
+          <h2>Конвеєр</h2>
+          <ul>
+            <li>Відтворюваний процес із визначеним входом і виходом кожного кроку</li>
+            <li>Кожне твердження має джерело і шар походження</li>
+            <li>Правки лікаря зберігаються в журналі, стара версія не стирається</li>
+            <li>Лікар реагує на готову чернетку в двох точках контролю</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">НАПРЯМ обґрунтування: перевага ще не виміряна</span></span><span class="num">Z3</span><span class="logo">MeUP</span></div>
   </section>
 
 </div>
