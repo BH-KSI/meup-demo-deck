@@ -43,15 +43,15 @@
   }
   .slide.on { display: block; }
 
-  /* Рейка чотирьох кроків */
+  /* Рейка п'яти етапів */
   .rail {
     position: absolute; left: 64px; right: 64px; top: 22px; height: 30px;
     display: flex; align-items: center; gap: 8px;
-    font-size: 13px; font-weight: 600; color: var(--muted);
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
   }
   .rail .step {
     display: flex; align-items: center; gap: 8px;
-    padding: 5px 12px; border: 1.5px solid var(--line); border-radius: 999px;
+    padding: 5px 11px; border: 1.5px solid var(--line); border-radius: 999px;
     background: var(--card); white-space: nowrap;
   }
   .rail .step b {
@@ -137,12 +137,12 @@
   .title-slide .badge .t { font-size: 18px; font-weight: 600; }
 
   /* 2. Проблема */
-  .chain { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 22px 0 6px; }
-  .chain span { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 16px; font-size: 21px; font-weight: 600; }
-  .chain i { font-style: normal; color: #9fbfae; font-size: 22px; }
-  .who { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .chain { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; margin: 22px 0 6px; }
+  .chain span { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; font-size: 18.5px; font-weight: 600; white-space: nowrap; }
+  .chain i { font-style: normal; color: #9fbfae; font-size: 20px; }
+  .who { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1fr; gap: 16px; margin-top: 22px; }
   .who div { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 18px; }
-  .who b { display: block; font-size: 21px; margin-bottom: 4px; }
+  .who b { display: block; font-size: 24px; margin-bottom: 4px; }
   .who span { font-size: 17px; color: var(--muted); line-height: 1.3; display: block; }
 
   /* 3. Схема */
@@ -159,14 +159,22 @@
     display: flex; align-items: center; justify-content: center; text-align: center;
     font-family: var(--mono); font-weight: 700; font-size: 11px; line-height: 1.1;
   }
+  .flow.f5 { grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr; height: 318px; }
+  .f5 .node { padding: 16px 14px 14px; }
+  .f5 .node h3 { font-size: 20px; min-height: 50px; }
+  .f5 .node dl { font-size: 15px; }
+  .f5 .ar { font-size: 22px; }
+  .f5 .node .k { font-size: 12.5px; white-space: nowrap; }
+  .node.ext { border-style: dashed; border-color: #9fbfae; background: transparent; }
+  .node .human.m { border-color: var(--green); font-size: 10px; }
   .under { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
-  .under p { font-size: 20px; line-height: 1.3; }
+  .under p { font-size: 19px; line-height: 1.3; }
   .under b { font-weight: 700; }
 
   /* 6. Таблиця критеріїв */
   table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; }
   th { font-family: var(--mono); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; text-align: left; padding: 11px 14px; background: var(--green-soft); }
-  td { font-size: 18px; line-height: 1.26; padding: 11px 14px; border-top: 1.5px solid var(--line); vertical-align: top; }
+  td { font-size: 18px; line-height: 1.24; padding: 9px 14px; border-top: 1.5px solid var(--line); vertical-align: top; }
   td:first-child { font-weight: 700; font-size: 19px; }
   td .small { font-size: 15px; }
   .crit-grid { display: grid; grid-template-columns: 1fr 340px; gap: 22px; height: 100%; }
@@ -191,7 +199,7 @@
   .risk { padding: 18px 20px; display: flex; flex-direction: column; }
   .risk h3 { font-size: 23px; line-height: 1.2; margin-bottom: 10px; }
   .risk p { font-size: 18px; line-height: 1.32; color: var(--muted); margin-bottom: 14px; }
-  .risk .todo { margin-top: auto; }
+  .risk p.owner { font-size: 15px; margin-bottom: 8px; color: var(--ink); }
 
   /* Запасні */
   .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; height: 100%; }
@@ -228,7 +236,7 @@
   <section class="slide title-slide">
     <div class="over">KSE Agentic AI School · проєкт P3</div>
     <div class="name">MeUP <em>AI Course</em><br>Factory</div>
-    <div class="line">Агентна система, яка готує медичний курс до зйомки: від матеріалів лікаря до змонтованого відео розділу.</div>
+    <div class="line">Агентна система, яка перетворює матеріали лікаря на навчальне відео: ядро курсу, презентація, сценарій, автомонтаж запису.</div>
     <div class="badge">
       <div class="d">ДЕМО 1 з 3 · 10:00</div>
       <div class="n">28.11</div>
@@ -244,74 +252,83 @@
   <!-- 2. Проблема -->
   <section class="slide">
     <div class="rail">
-      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
-      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
-      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
-      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="step"><b>1</b>Ядро курсу</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Семантична презентація</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Слайди і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Зйомка</div><span class="arrow">→</span>
+      <div class="step"><b>5</b>Автомонтаж</div>
       <div class="crit">критерій: рішення і межі MVP</div>
     </div>
     <h1>Кожен курс MeUP створюють вручну, щоразу з початку</h1>
     <div class="body">
-      <p>Щоб перетворити досвід хірурга на курс, методист щоразу виконує ту саму послідовність робіт:</p>
+      <p>Щоб перетворити досвід хірурга на курс, методист MeUP вручну виконує ту саму послідовність робіт; лікар надає матеріали й погоджує зміст.</p>
       <div class="chain">
-        <span>джерела</span><i>→</i><span>логіка курсу</span><i>→</i><span>презентація</span><i>→</i><span>сценарій</span><i>→</i><span>зйомка</span><i>→</i><span>монтаж</span>
+        <span>джерела</span><i>→</i><span>ядро курсу</span><i>→</i><span>семантична презентація</span><i>→</i><span>слайди і сценарій</span><i>→</i><span>зйомка</span><i>→</i><span>монтаж</span>
       </div>
-      <p class="small">Користувачі: методист MeUP, який створює курс, і лікар-експерт, який надає матеріали й перевіряє зміст.</p>
       <div class="who">
-        <div><b>≈ 2 місяці на розділ</b><span>триває ручна підготовка тексту й каркаса; монтаж — ще ≈ 4–5 год на 1 год відео</span></div>
-        <div><b>Брак часу, а не мотивації</b><span>лікарі-практики готові ділитися знаннями, але не мають часу готувати навчальні матеріали</span></div>
-        <div class="todo">Фото з інтерв'ю з лікарями, без імен. Дмитро Жданов.</div>
+        <div><b>≈ 2 місяці</b><span>триває підготовка тексту й презентації курсу на ≈ 1 год відео</span></div>
+        <div><b>≈ 4–5 год</b><span>ручного монтажу на 1 год відео; монтує спеціаліст</span></div>
+        <div><b>4 інтерв'ю</b><span>з лікарями: готові ділитися досвідом, але не мають часу готувати й перевіряти матеріали</span></div>
+        <div class="todo">Колаж: фото з чотирьох інтерв'ю, без імен.</div>
       </div>
-      <p class="small" style="margin-top:16px">Джерела: досвід MeUP зі створення чинного курсу і чотири інтерв'ю з лікарями 26.11. Це оцінки, а не результати вимірювання.<br><b>Очікуваний ефект:</b> коротший цикл і менше навантаження на лікаря дають змогу випускати більше курсів від лікарів-практиків.</p>
+      <p class="small" style="margin-top:18px"><b>Очікуваний ефект:</b> коротший цикл і менше навантаження на лікаря дають змогу випускати більше курсів від лікарів-практиків.</p>
     </div>
     <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">2 / 8</span><span class="logo">MeUP</span></div>
   </section>
 
-  <!-- 3. Рішення: чотири кроки -->
+  <!-- 3. Рішення: конвеєр -->
   <section class="slide">
     <div class="rail">
-      <div class="step on"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
-      <div class="step on"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
-      <div class="step on"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
-      <div class="step on"><b>4</b>Запис → відео</div>
+      <div class="step on"><b>1</b>Ядро курсу</div><span class="arrow">→</span>
+      <div class="step on"><b>2</b>Семантична презентація</div><span class="arrow">→</span>
+      <div class="step on"><b>3</b>Слайди і сценарій</div><span class="arrow">→</span>
+      <div class="step on"><b>4</b>Зйомка</div><span class="arrow">→</span>
+      <div class="step on"><b>5</b>Автомонтаж</div>
       <div class="crit">критерій: рішення і межі MVP</div>
     </div>
-    <h1>Конвеєр із чотирьох кроків: від матеріалів лікаря до відео, з перевіркою лікарем</h1>
+    <h1>Конвеєр із п'яти етапів: від джерел до змонтованого відео, з двома погодженнями лікаря</h1>
     <div class="body">
-      <div class="flow">
+      <div class="flow f5">
         <div class="node">
-          <div class="k">КРОК 1</div>
-          <h3>Матеріали → каркас курсу</h3>
-          <dl><dt>ВХІД</dt><dd>Опис курсу, матеріали лікаря, методологія MeUP</dd>
-              <dt>ВИХІД</dt><dd>Чернетка каркасу, кожне твердження з джерелом</dd></dl>
+          <div class="human">ЛІКАР<br>1</div>
+          <div class="k">ЕТАП 1</div>
+          <h3>Ядро курсу</h3>
+          <dl><dt>ВХІД</dt><dd>Рамка курсу, матеріали лікаря, література</dd>
+              <dt>ВИХІД</dt><dd>Ядро, у якому кожне твердження має джерело</dd></dl>
         </div>
         <div class="ar">→</div>
         <div class="node">
-          <div class="human">ЛІКАР</div>
-          <div class="k">КРОК 2</div>
-          <h3>Правки лікаря → оновлений каркас</h3>
-          <dl><dt>ВХІД</dt><dd>Коментарі та інтерв'ю з лектором</dd>
-              <dt>ВИХІД</dt><dd>Каркас, погоджений лікарем</dd></dl>
+          <div class="human">ЛІКАР<br>2</div>
+          <div class="k">ЕТАП 2</div>
+          <h3>Семантична презентація</h3>
+          <dl><dt>ВХІД</dt><dd>Погоджене ядро, методологія MeUP</dd>
+              <dt>ВИХІД</dt><dd>Опис кожного слайда: концепт, текст, візуальний матеріал</dd></dl>
         </div>
         <div class="ar">→</div>
         <div class="node">
-          <div class="human">ЛІКАР</div>
-          <div class="k">КРОК 3</div>
-          <h3>Презентація і сценарій</h3>
-          <dl><dt>ВХІД</dt><dd>Погоджені картки слайдів</dd>
-              <dt>ВИХІД</dt><dd>Слайди в концепт-дизайні за референсами і сценарій лектора</dd></dl>
+          <div class="k">ЕТАП 3 · ПАРАЛЕЛЬНО</div>
+          <h3>Слайди і сценарій</h3>
+          <dl><dt>ВХІД</dt><dd>Погоджена семантична презентація, референси дизайну</dd>
+              <dt>ВИХІД</dt><dd>Візуальна презентація; сценарій лектора</dd></dl>
+        </div>
+        <div class="ar">→</div>
+        <div class="node ext">
+          <div class="k">ЕТАП 4 · ПОЗА СИСТЕМОЮ</div>
+          <h3>Зйомка</h3>
+          <dl><dd>Лікар записує лекцію одним потоком: слайди, лікар у вікні, звук. Дублі позначає командами «стоп / старт».</dd></dl>
         </div>
         <div class="ar">→</div>
         <div class="node">
-          <div class="k">КРОК 4</div>
-          <h3>Запис → відео розділу</h3>
-          <dl><dt>ВХІД</dt><dd>Один запис з усіма дублями</dd>
-              <dt>ВИХІД</dt><dd>Транскрипція → план склейки → відео</dd></dl>
+          <div class="human m">МЕТО-<br>ДИСТ</div>
+          <div class="k">ЕТАП 5</div>
+          <h3>Автомонтаж</h3>
+          <dl><dt>ВХІД</dt><dd>Запис, транскрипція з таймкодами, семантична презентація, сценарій</dd>
+              <dt>ВИХІД</dt><dd>Відео без дублів і обмовок</dd></dl>
         </div>
       </div>
       <div class="under">
-        <p><b>Система готує, лектор перевіряє.</b> Лікар оцінює готову чернетку, а не заповнює анкету.</p>
-        <div class="todo">Чернетка архітектури: агенти, оркестрація, стан. Daria Ukshe.</div>
+        <p><b>Людина в циклі.</b> Лікар погоджує ядро і семантичну презентацію; його правки зберігає журнал. Методист MeUP перевіряє відео, агент перемонтовує за зауваженнями.</p>
+        <p><b>Стан на 28.11.</b> Стек і оркестрацію агентів ще не затверджено. Схему архітектури покажемо на другому демо.</p>
       </div>
     </div>
     <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">3 / 8</span><span class="logo">MeUP</span></div>
@@ -320,83 +337,83 @@
   <!-- 4. Межі MVP -->
   <section class="slide">
     <div class="rail">
-      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
-      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
-      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
-      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="step on"><b>1</b>Ядро курсу</div><span class="arrow">→</span>
+      <div class="step on"><b>2</b>Семантична презентація</div><span class="arrow">→</span>
+      <div class="step on"><b>3</b>Слайди і сценарій</div><span class="arrow">→</span>
+      <div class="step on"><b>4</b>Зйомка</div><span class="arrow">→</span>
+      <div class="step on"><b>5</b>Автомонтаж</div>
       <div class="crit">критерій: рішення і межі MVP</div>
     </div>
-    <h1>MVP: три розділи курсу L4 і один знятий розділ</h1>
+    <h1>MVP: матеріал курсу на ≈ 1 годину зйомки, від джерел до змонтованого відео</h1>
     <div class="body">
       <div class="cols c2">
         <div class="card g">
           <h2>Входить у MVP</h2>
           <ul>
-            <li>Кроки 1–3: текст трьох перших розділів L4</li>
-            <li>Крок 4: відео одного розділу теорії</li>
-            <li>Дизайн за референсами створює агент</li>
-            <li>Кейс: курс L4, складні ацетабулярні дефекти</li>
-            <li>Джерело або погодження лікаря для кожного медичного твердження</li>
-            <li>Журнал правок лектора: попередні версії зберігаються</li>
-            <li>Запуск за runbook сторонньою людиною</li>
+            <li>Кейс: курс з ендопротезування кульшового суглоба, рівень L4</li>
+            <li>Обсяг: теоретичний матеріал на ≈ 1 год зйомки <span>· 2–3 розділи</span></li>
+            <li>Усі п'ять етапів конвеєра на цьому обсязі</li>
+            <li>Два погодження лікаря і журнал його правок</li>
+            <li>Дизайн слайдів за референсами створює агент</li>
+            <li>Запуск за runbook людиною поза командою</li>
           </ul>
         </div>
         <div class="card o">
           <h2>Не входить</h2>
           <ul>
-            <li>Текст розділів від ходу операції й далі</li>
-            <li>Зйомка й монтаж решти розділів курсу L4</li>
-            <li>Автоматичне додавання кадрів хірургічного відео до слайдів</li>
+            <li>Повний курс L4 <span>· понад 10 год матеріалу</span></li>
+            <li>Розділи ходу операції та операційне відео</li>
+            <li>Автоматичне додавання хірургічних кадрів до слайдів</li>
             <li>Автоматизація зйомки</li>
-            <li>Публікація на платформі MeUP <span>· вручну, Product Owner</span></li>
+            <li>Автоматична публікація на платформі MeUP</li>
             <li>Клінічні випадки пацієнтів <span>· у матеріалах їх немає</span></li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">МЕЖІ MVP погодив Product Owner 27.11; інтерв'ю з лікарями їх підтвердили</span></span><span class="num">4 / 8</span><span class="logo">MeUP</span></div>
+    <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">4 / 8</span><span class="logo">MeUP</span></div>
   </section>
 
   <!-- 5. Входи і залежності -->
   <section class="slide">
     <div class="rail">
-      <div class="step on"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
-      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
-      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
-      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="step on"><b>1</b>Ядро курсу</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Семантична презентація</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Слайди і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Зйомка</div><span class="arrow">→</span>
+      <div class="step"><b>5</b>Автомонтаж</div>
       <div class="crit">критерії: межі MVP · план</div>
     </div>
-    <h1>Методологію і каркас підготовлено; далі потрібні матеріали лікаря</h1>
+    <h1>Після спринту 1 є методологія і чернетка ядра; далі потрібні рамка курсу й матеріали лікаря</h1>
     <div class="body">
       <div class="cols c3">
         <div class="card g">
-          <h2>Є</h2>
+          <h2>Є після спринту 1</h2>
           <ul>
-            <li>Методологія MeUP v0.1 <span>· на перевірці в команди</span></li>
-            <li>Ядро курсу L4 v0.1 <span>· не затверджене лікарем</span></li>
+            <li>Методологія MeUP v0.1</li>
+            <li>Ядро курсу v0.1 <span>· ще не погоджене лікарем</span></li>
             <li>Курс-донор і приклад презентації MeUP</li>
             <li>Опис 18 артефактів конвеєра</li>
-            <li>4 інтерв'ю з лікарями</li>
             <li>Відкрита література <span>· з офіційними посиланнями</span></li>
+            <li>Два набори даних <span>· перший повний, другий частково</span></li>
+            <li>Прототип етапу 1 <span>· на п'яти відкритих статтях</span></li>
           </ul>
-        </div>
-        <div class="card b">
-          <h2>У роботі</h2>
-          <ul>
-            <li>Синтез чотирьох інтерв'ю</li>
-            <li>Критерії успіху v0.2</li>
-            <li>Чернетка архітектури</li>
-          </ul>
-          <div class="todo" style="margin-top:14px">Повний реєстр входів і залежностей. Vitalii Bydzan.</div>
         </div>
         <div class="card o">
           <h2>Ще потрібно</h2>
           <ul>
-            <li>Стенограми інтерв'ю з лектором <span>· орієнтовно наступного тижня</span></li>
-            <li>Фото рентгенів, приклади ускладнень, 3D-матеріали <span>· за наявності</span></li>
-            <li>Другий набір даних <span>· узгоджуємо з Product Owner</span></li>
-            <li>Референси й концепт дизайну <span>· надає Product Owner</span></li>
-            <li>Відповідь лікаря на запит <span>· до 2 днів</span></li>
+            <li>Рамка курсу окремим документом: аудиторія, тема, межі <span>· Product Owner</span></li>
+            <li>Решта другого набору даних <span>· Product Owner</span></li>
+            <li>Фото рентгенів, ускладнень, інструментів; 3D-матеріали <span>· Product Owner</span></li>
+            <li>Референси й концепт дизайну <span>· Product Owner</span></li>
+          </ul>
+        </div>
+        <div class="card b">
+          <h2>Залежності</h2>
+          <ul>
+            <li>Коментарі або інтерв'ю лікаря до чернетки ядра</li>
+            <li>Два погодження лікаря: ядро і семантична презентація</li>
+            <li>Зйомка ≈ 1 год <span>· дату узгоджуємо з лікарем</span></li>
           </ul>
         </div>
       </div>
@@ -407,73 +424,74 @@
   <!-- 6. Критерії успіху -->
   <section class="slide">
     <div class="rail">
-      <div class="step on"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
-      <div class="step on"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
-      <div class="step on"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
-      <div class="step on"><b>4</b>Запис → відео</div>
+      <div class="step on"><b>1</b>Ядро курсу</div><span class="arrow">→</span>
+      <div class="step on"><b>2</b>Семантична презентація</div><span class="arrow">→</span>
+      <div class="step on"><b>3</b>Слайди і сценарій</div><span class="arrow">→</span>
+      <div class="step on"><b>4</b>Зйомка</div><span class="arrow">→</span>
+      <div class="step on"><b>5</b>Автомонтаж</div>
       <div class="crit">критерій: вимірювані критерії успіху</div>
     </div>
-    <h1>Чотири метрики успіху мають базову лінію; цілі погодив Product Owner</h1>
+    <h1>Чотири метрики мають базову лінію і ціль на матеріал для 1 години відео</h1>
     <div class="body" style="top:184px">
       <div class="crit-grid">
         <div>
         <table>
-          <tr><th>Метрика</th><th>Власник</th><th>Базова лінія</th><th>Ціль</th></tr>
-          <tr><td>Частка правок лектора в каркасі</td><td>Агенти знань</td><td>&lt; 5 % тексту за 3 кола правок</td><td>&lt; 5 %</td></tr>
-          <tr><td>Час лікаря на перевірку</td><td>Агенти знань, PO</td><td>≈ 5 год і 3 кола правок на курс</td><td>одна зустріч до 1 год</td></tr>
-          <tr><td>Текст і каркас одного розділу</td><td>Архітектура</td><td>≈ 2 місяці вручну</td><td>2–3 дні разом із погодженням лікаря</td></tr>
-          <tr><td>Ручний монтаж на 1 год відео</td><td>Медіа-конвеєр</td><td>≈ 4–5 год, монтує спеціаліст</td><td>без ручного монтажу</td></tr>
+          <tr><th>Метрика</th><th>Власник</th><th>Базова лінія, оцінка</th><th>Ціль</th></tr>
+          <tr><td>Частка правок лікаря в ядрі</td><td>Агенти знань</td><td>&lt; 5 % тексту за 3 кола правок</td><td>&lt; 5 % за 1 коло</td></tr>
+          <tr><td>Час лікаря на перевірку</td><td>Агенти знань, PO</td><td>≈ 5 год за 3 кола</td><td>до 1 год на семантичну презентацію, ≈ 70 слайдів</td></tr>
+          <tr><td>Підготовка ядра і презентації</td><td>Архітектура</td><td>≈ 2 місяці вручну</td><td>2–3 дні разом із погодженням лікаря</td></tr>
+          <tr><td>Монтаж 1 год відео</td><td>Медіа-конвеєр</td><td>≈ 4–5 год, монтує спеціаліст</td><td>без ручного монтажу; до 2 год роботи системи</td></tr>
         </table>
-        <p class="small" style="margin-top:12px">Порівнюємо на одиницю — розділ і 1 год відео, бо курси різні. Базова лінія — оцінки з досвіду Product Owner на чинному курсі MeUP, а не результати вимірювання. Цілі попередні.</p>
+        <p class="small" style="margin-top:10px;font-size:17px">Обсяг для порівняння — матеріал на 1 год відео, як у чинному курсі MeUP. Базова лінія — оцінки Product Owner, а не результати вимірювання. Цілі попередні.</p>
         </div>
         <div class="card g ready">
           <h2>MVP готовий, коли</h2>
           <ul>
-            <li>100 % медичних тверджень мають джерело або погодження лікаря; критичних без підтвердження — 0</li>
-            <li>система працює на двох наборах даних, і людина поза командою запускає її за runbook</li>
-            <li>Product Owner приймає відео без ручного монтажу</li>
+            <li>система перевіряє медичні твердження за науковими джерелами, а лікар погоджує зміст на двох етапах</li>
+            <li>система будує навчальний матеріал із даних лікаря: ядро, презентацію і сценарій</li>
+            <li>Product Owner отримує змонтоване відео без ручного монтажу</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">ЦІЛІ попередні; критерії прийняв Product Owner 27.11</span></span><span class="num">6 / 8</span><span class="logo">MeUP</span></div>
+    <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">6 / 8</span><span class="logo">MeUP</span></div>
   </section>
 
   <!-- 7. План на два спринти -->
   <section class="slide">
     <div class="rail">
-      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
-      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
-      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
-      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="step"><b>1</b>Ядро курсу</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Семантична презентація</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Слайди і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Зйомка</div><span class="arrow">→</span>
+      <div class="step"><b>5</b>Автомонтаж</div>
       <div class="crit">критерій: план на два спринти</div>
     </div>
-    <h1>До 12.12 — демонстрація основного циклу, до фіналу — відео розділу</h1>
-    <div class="body" style="top:186px">
-      <p class="done"><b>Зроблено за спринт 1:</b> методологія v0.1, ядро L4 v0.1, опис 18 артефактів, критерії успіху v0.1, прототип кроку 1 на п'яти відкритих статтях.</p>
+    <h1>До 12.12 — цикл ядра наживо; до фіналу — змонтоване відео лекції</h1>
+    <div class="body" style="top:190px">
       <div class="cols c2" style="height:auto">
         <div class="card sprint">
           <div class="when">СПРИНТ 2 · 29.11 – 12.12</div>
-          <h3>Кроки 1–2: каркас із джерелами, погоджений лікарем</h3>
+          <h3>Етап 1: ядро курсу з джерелами, погоджене лікарем</h3>
           <div class="ms">
-            <b>05.12</b><span>база знань розділу</span><i>Агенти знань</i>
-            <b>08.12</b><span>каркас погоджено лікарем</span><i>Агенти знань, PO</i>
-            <b>10.12</b><span>перші вимірювання і цілі метрик</span><i>Агенти знань</i>
-            <b>12.12</b><span>друге демо: цикл наживо</span><i>Архітектура</i>
+            <b>05.12</b><span>база знань і рамка курсу</span><i>Агенти знань, PO</i>
+            <b>08.12</b><span>ядро погоджено лікарем</span><i>Агенти знань, PO</i>
+            <b>10.12</b><span>протокол вимірювання, перші значення метрик</span><i>Агенти знань</i>
+            <b>12.12</b><span>друге демо: матеріали → ядро → коментарі лікаря → оновлене ядро</span><i>Архітектура</i>
           </div>
         </div>
         <div class="card sprint">
           <div class="when">СПРИНТ 3 · 13.12 – ≈ 09.01</div>
-          <h3>Кроки 3–4: презентація, зйомка, автомонтаж</h3>
+          <h3>Етапи 2–5: презентація, сценарій, зйомка, автомонтаж</h3>
           <div class="ms">
-            <b>22.12</b><span>презентація і сценарій</span><i>Медіа-конвеєр</i>
-            <b>23.12</b><span>зйомка розділу теорії</span><i>PO, Медіа-конвеєр</i>
+            <b>22.12</b><span>семантичну презентацію погоджено; слайди і сценарій готові</span><i>Агенти знань, Медіа-конвеєр</i>
+            <b>23.12</b><span>зйомка ≈ 1 год теорії</span><i>PO, Медіа-конвеєр</i>
             <b>02.01</b><span>змонтоване відео</span><i>Медіа-конвеєр</i>
             <b>06.01</b><span>runbook і передача системи</span><i>Архітектура</i>
           </div>
         </div>
       </div>
-      <p class="done" style="margin-top:18px"><b>Критичний шлях:</b> погодження каркаса лікарем 08.12 → презентація 22.12 → зйомка 23.12. Зйомку проводимо після другого демо, коли каркас погоджено; графік лектора узгоджуємо з планом команди.</p>
+      <p class="done" style="margin-top:22px"><b>Критичний шлях:</b> погодження ядра 08.12 → погодження семантичної презентації → зйомка 23.12 → відео 02.01. Обидва погодження і дата зйомки залежать від часу лікаря.</p>
     </div>
     <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">7 / 8</span><span class="logo">MeUP</span></div>
   </section>
@@ -481,10 +499,11 @@
   <!-- 8. Ризики -->
   <section class="slide">
     <div class="rail">
-      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
-      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
-      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
-      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="step"><b>1</b>Ядро курсу</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Семантична презентація</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Слайди і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Зйомка</div><span class="arrow">→</span>
+      <div class="step"><b>5</b>Автомонтаж</div>
       <div class="crit">критерії: план · ясність</div>
     </div>
     <h1>Три основні ризики і заходи для їх зменшення</h1>
@@ -492,34 +511,35 @@
       <div class="cols c3">
         <div class="card o risk">
           <h3>Хибні медичні твердження</h3>
-          <p style="font-size:15px;margin-bottom:8px;color:var(--ink)"><b>Власник:</b> Агенти знань</p>
-          <p>Помилятися можуть і модель, і самі публікації: наявність посилання не гарантує правильності твердження.</p>
-          <div class="fix">Шар походження для кожного твердження і погодження лікаря.</div>
+          <p class="owner"><b>Власник:</b> Агенти знань</p>
+          <p>Помилятися можуть і модель, і самі публікації: посилання не гарантує правильності твердження.</p>
+          <div class="fix">Джерело для кожного твердження, перевірка системою і два погодження лікаря.</div>
         </div>
         <div class="card o risk">
           <h3>Надмірне навантаження на лікаря</h3>
-          <p style="font-size:15px;margin-bottom:8px;color:var(--ink)"><b>Власник:</b> Product Owner</p>
-          <p>Якщо перевірка триває довше, ніж самостійна підготовка, система не дає користі.</p>
-          <div class="fix">Вимірюємо сумарний час лікаря, враховуючи правки й перевірку.</div>
+          <p class="owner"><b>Власник:</b> Product Owner</p>
+          <p>Якщо погодження забирають більше часу, ніж самостійна підготовка, система не дає користі.</p>
+          <div class="fix">Вимірюємо сумарний час лікаря на обидва погодження і правки.</div>
         </div>
         <div class="card o risk">
           <h3>Надмірний обсяг робіт</h3>
-          <p style="font-size:15px;margin-bottom:8px;color:var(--ink)"><b>Власник:</b> Архітектура</p>
+          <p class="owner"><b>Власник:</b> Архітектура</p>
           <p>Великі презентації та повністю автоматичний монтаж неможливо реалізувати за два спринти.</p>
-          <div class="fix">Пробний запуск на 3–5 джерелах; монтаж спершу за правилами, далі розширюємо.</div>
+          <div class="fix">Обсяг — 1 год зйомки; пробний запуск на 3–5 джерелах; монтаж спершу з командами «стоп / старт».</div>
         </div>
       </div>
     </div>
-    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">ВЛАСНИКІВ призначено за ролями 27.11</span></span><span class="num">8 / 8</span><span class="logo">MeUP</span></div>
+    <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">8 / 8</span><span class="logo">MeUP</span></div>
   </section>
 
   <!-- Z1. Запасний: артефакти за ролями -->
   <section class="slide">
     <div class="rail">
-      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
-      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
-      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
-      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="step"><b>1</b>Ядро курсу</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Семантична презентація</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Слайди і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Зйомка</div><span class="arrow">→</span>
+      <div class="step"><b>5</b>Автомонтаж</div>
       <div class="crit">запасний · для питань</div>
     </div>
     <h1>18 артефактів конвеєра розподілено за ролями</h1>
@@ -532,14 +552,14 @@
             <li>Питання до лектора</li><li>Синтез інтерв'ю</li><li>Семантика розділу</li>
             <li>Перелік потрібних матеріалів</li><li>Правила для агентів</li><li>Набір для оцінки</li>
           </ul>
-          <div class="met">Метрика: частка правок лектора</div>
+          <div class="met">Метрика: частка правок лікаря</div>
         </div>
         <div class="card">
           <h2 style="background:var(--green-soft)">Архітектура</h2>
           <ul>
             <li>Журнал рішень і реєстр тверджень</li><li>Звіт запуску</li><li>Runbook</li>
           </ul>
-          <div class="met">Метрика: час циклу на розділ, вартість запуску</div>
+          <div class="met">Метрика: тривалість підготовки ядра і презентації</div>
         </div>
         <div class="card">
           <h2 style="background:var(--green-soft)">Медіа-конвеєр</h2>
@@ -554,45 +574,46 @@
     <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">Z1</span><span class="logo">MeUP</span></div>
   </section>
 
-  <!-- Z2. Запасний: медіа-частина -->
+  <!-- Z2. Запасний: автомонтаж -->
   <section class="slide">
     <div class="rail">
-      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
-      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
-      <div class="step on"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
-      <div class="step on"><b>4</b>Запис → відео</div>
+      <div class="step"><b>1</b>Ядро курсу</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Семантична презентація</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Слайди і сценарій</div><span class="arrow">→</span>
+      <div class="step on"><b>4</b>Зйомка</div><span class="arrow">→</span>
+      <div class="step on"><b>5</b>Автомонтаж</div>
       <div class="crit">запасний · для питань</div>
     </div>
-    <h1>Медіа-частина: монтаж за текстом і таймкодами, а не за кадром</h1>
+    <h1>Автомонтаж спирається на транскрипцію, сценарій і семантику слайдів, а не на аналіз кадру</h1>
     <div class="body">
-      <div class="flow" style="height:230px">
+      <div class="flow" style="height:236px">
         <div class="node">
           <div class="k">ЗАПИС</div>
           <h3 style="min-height:56px">Один потік з OBS</h3>
-          <dl><dd>Слайди з екрана, лектор у круглому вікні, звук; усі дублі в одному файлі</dd></dl>
+          <dl><dd>Слайди, лікар у вікні, звук; усі дублі в одному файлі</dd></dl>
         </div>
         <div class="ar">→</div>
         <div class="node">
           <div class="k">ТРАНСКРИПЦІЯ</div>
           <h3 style="min-height:56px">Текст із таймкодами</h3>
-          <dl><dd>Час кожної фрази; слайд іде разом із фразою</dd></dl>
+          <dl><dd>Кожну фразу зіставляємо зі слайдом і сценарієм</dd></dl>
         </div>
         <div class="ar">→</div>
         <div class="node">
           <div class="k">ПЛАН СКЛЕЙКИ</div>
           <h3 style="min-height:56px">Що залишити, що вирізати</h3>
-          <dl><dd>Рішення щодо кожного фрагмента і найкращого дубля</dd></dl>
+          <dl><dd>Дублі, обмовки, помилкові переходи; слова-паразити глушимо</dd></dl>
         </div>
         <div class="ar">→</div>
         <div class="node">
           <div class="k">ВІДЕО</div>
-          <h3 style="min-height:56px">Розділ курсу</h3>
-          <dl><dd>Приймає Product Owner, без ручного монтажу</dd></dl>
+          <h3 style="min-height:56px">Перевіряє методист MeUP</h3>
+          <dl><dd>Зауваження з таймкодами → повторний монтаж</dd></dl>
         </div>
       </div>
       <div class="under">
-        <p><b>Спочатку правила.</b> Команди «стоп / старт» і таймкоди; орієнтир — слова лікаря.</p>
-        <p><b>Далі експеримент.</b> Агент самостійно знаходить повтори, незавершені фрази й невдалі дублі. Результат експерименту ще невідомий.</p>
+        <p><b>Спочатку команди «стоп / старт».</b> Сценарій — рекомендація: лікар може говорити своїми словами, доречні відступи зберігаємо.</p>
+        <p><b>Далі експеримент.</b> Монтаж без команд, коли накопичимо записи. Результат експерименту ще невідомий.</p>
       </div>
     </div>
     <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">Z2</span><span class="logo">MeUP</span></div>
@@ -601,10 +622,11 @@
   <!-- Z3. Запасний: відмінність від чату -->
   <section class="slide">
     <div class="rail">
-      <div class="step"><b>1</b>Матеріали → каркас</div><span class="arrow">→</span>
-      <div class="step"><b>2</b>Правки лікаря</div><span class="arrow">→</span>
-      <div class="step"><b>3</b>Презентація і сценарій</div><span class="arrow">→</span>
-      <div class="step"><b>4</b>Запис → відео</div>
+      <div class="step"><b>1</b>Ядро курсу</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>Семантична презентація</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>Слайди і сценарій</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>Зйомка</div><span class="arrow">→</span>
+      <div class="step"><b>5</b>Автомонтаж</div>
       <div class="crit">запасний · для питань</div>
     </div>
     <h1>Чим конвеєр відрізняється від роботи в чаті</h1>
@@ -622,10 +644,10 @@
         <div class="card g vs">
           <h2>Конвеєр</h2>
           <ul>
-            <li>Відтворюваний процес із визначеним входом і виходом кожного кроку</li>
-            <li>Кожне твердження має джерело і шар походження</li>
+            <li>Відтворюваний процес із визначеним входом і виходом кожного етапу</li>
+            <li>Кожне твердження має джерело</li>
+            <li>Лікар погоджує готовий матеріал на двох етапах: ядро і семантична презентація</li>
             <li>Правки лікаря записано в журналі, попередні версії зберігаються</li>
-            <li>Лікар перевіряє готову чернетку у двох точках контролю</li>
           </ul>
         </div>
       </div>
