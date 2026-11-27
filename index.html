@@ -101,6 +101,8 @@
   .card li { font-size: 21px; line-height: 1.3; padding-left: 20px; position: relative; margin-bottom: 11px; }
   .card li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
   .card li span { color: var(--muted); font-size: 17px; }
+  .c3 .card li { font-size: 19px; margin-bottom: 9px; }
+  .c3 .card li span { font-size: 16px; }
 
   /* Заглушка: маркер методології MeUP */
   .todo {
@@ -180,7 +182,7 @@
   .ms b { font-family: var(--mono); font-weight: 700; font-size: 16px; padding-top: 1px; }
   .ms i { font-style: normal; font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 4px; text-align: right; }
   .fix { margin-top: auto; background: var(--green-soft); border-radius: 12px; padding: 12px 14px; font-size: 18px; line-height: 1.3; }
-  .fix::before { content: "ЯК ЗНІМАЄМО"; display: block; font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0.05em; margin-bottom: 5px; }
+  .fix::before { content: "ЯК ЗМЕНШУЄМО"; display: block; font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0.05em; margin-bottom: 5px; }
   .vs li { font-size: 20px; }
   .done { margin-bottom: 16px; font-size: 19px; line-height: 1.35; }
   .done b { font-weight: 700; }
@@ -250,17 +252,17 @@
     </div>
     <h1>Кожен курс MeUP створюють вручну, щоразу з початку</h1>
     <div class="body">
-      <p>Щоб перетворити досвід хірурга на курс, методолог щоразу виконує ту саму послідовність робіт:</p>
+      <p>Щоб перетворити досвід хірурга на курс, методист щоразу виконує ту саму послідовність робіт:</p>
       <div class="chain">
         <span>джерела</span><i>→</i><span>логіка курсу</span><i>→</i><span>презентація</span><i>→</i><span>сценарій</span><i>→</i><span>зйомка</span><i>→</i><span>монтаж</span>
       </div>
-      <p class="small">Користувачі: методолог MeUP, який створює курс, і лікар-експерт, який надає матеріали й перевіряє зміст.</p>
+      <p class="small">Користувачі: методист MeUP, який створює курс, і лікар-експерт, який надає матеріали й перевіряє зміст.</p>
       <div class="who">
-        <div><b>Тижні або місяці</b><span>триває підготовка однієї презентації, за словами лікарів</span></div>
+        <div><b>≈ 3 місяці на курс</b><span>від збору джерел до 1 год готового відео; з них ≈ 2 місяці — до готового тексту</span></div>
         <div><b>Брак часу, а не мотивації</b><span>лікарі-практики готові ділитися знаннями, але не мають часу готувати навчальні матеріали</span></div>
-        <div class="todo">Фото з інтерв'ю; тривалість створення курсу зараз і цільова. Дмитро Жданов.</div>
+        <div class="todo">Фото з інтерв'ю з лікарями, без імен. Дмитро Жданов.</div>
       </div>
-      <p class="small" style="margin-top:16px">Джерело: чотири інтерв'ю з лікарями 26.11. Це оцінки респондентів, а не результати вимірювання.</p>
+      <p class="small" style="margin-top:16px">Джерела: досвід MeUP зі створення чинного курсу і чотири інтерв'ю з лікарями 26.11. Це оцінки, а не результати вимірювання.<br><b>Очікуваний ефект:</b> коротший цикл і менше навантаження на лікаря дають змогу випускати більше курсів від лікарів-практиків.</p>
     </div>
     <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">2 / 8</span><span class="logo">MeUP</span></div>
   </section>
@@ -297,7 +299,7 @@
           <div class="k">КРОК 3</div>
           <h3>Презентація і сценарій</h3>
           <dl><dt>ВХІД</dt><dd>Погоджені картки слайдів</dd>
-              <dt>ВИХІД</dt><dd>Слайди в дизайні за прикладами і сценарій лектора</dd></dl>
+              <dt>ВИХІД</dt><dd>Слайди в концепт-дизайні за референсами і сценарій лектора</dd></dl>
         </div>
         <div class="ar">→</div>
         <div class="node">
@@ -324,15 +326,15 @@
       <div class="step"><b>4</b>Запис → відео</div>
       <div class="crit">критерій: рішення і межі MVP</div>
     </div>
-    <h1>MVP: текст курсу L4 і один знятий розділ</h1>
+    <h1>MVP: кілька розділів курсу L4 і один знятий розділ</h1>
     <div class="body">
       <div class="cols c2">
         <div class="card g">
           <h2>Входить у MVP</h2>
           <ul>
-            <li>Кроки 1–3: текст курсу до ходу операції</li>
-            <li>Крок 4: зйомка й монтаж одного розділу</li>
-            <li>Дизайн слайдів формує агент за прикладами</li>
+            <li>Кроки 1–3: текст кількох розділів курсу L4</li>
+            <li>Крок 4: відео одного розділу теорії</li>
+            <li>Дизайн за референсами створює агент</li>
             <li>Кейс: курс L4, складні ацетабулярні дефекти</li>
             <li>Джерело або погодження лікаря для кожного медичного твердження</li>
             <li>Журнал правок лектора: попередні версії зберігаються</li>
@@ -345,12 +347,13 @@
             <li>Зйомка й монтаж решти розділів курсу L4</li>
             <li>Автоматичне додавання кадрів хірургічного відео до слайдів</li>
             <li>Автоматизація зйомки</li>
-            <li>Розміщення відео на платформі <span>· виконує Product Owner</span></li>
+            <li>Публікація на платформі MeUP <span>· вручну, Product Owner</span></li>
+            <li>Клінічні випадки пацієнтів <span>· у матеріалах їх немає</span></li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">4 КРОКИ визначив Product Owner 26.11, чекаємо підтвердження команди</span></span><span class="num">4 / 8</span><span class="logo">MeUP</span></div>
+    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">МЕЖІ MVP погодив Product Owner 27.11; інтерв'ю з лікарями їх підтвердили</span></span><span class="num">4 / 8</span><span class="logo">MeUP</span></div>
   </section>
 
   <!-- 5. Входи і залежності -->
@@ -372,7 +375,8 @@
             <li>Ядро курсу L4 v0.1 <span>· не затверджене лікарем</span></li>
             <li>Курс-донор і приклад презентації MeUP</li>
             <li>Опис 18 артефактів конвеєра</li>
-            <li>Чотири інтерв'ю з лікарями</li>
+            <li>4 інтерв'ю з лікарями</li>
+            <li>Відкрита література <span>· з офіційними посиланнями</span></li>
           </ul>
         </div>
         <div class="card b">
@@ -387,11 +391,11 @@
         <div class="card o">
           <h2>Ще потрібно</h2>
           <ul>
-            <li>Стенограми інтерв'ю з лектором <span>· вхід кроку 2</span></li>
-            <li>Фото, 3D-дані і клінічні випадки <span>· вхід кроку 3</span></li>
-            <li>Другий набір даних <span>· перевірка на іншій темі</span></li>
-            <li>Погодження на використання статей і відео <span>· оформлює MeUP</span></li>
-            <li>Графік зйомки розділу <span>· орієнтир 23.12</span></li>
+            <li>Стенограми інтерв'ю з лектором <span>· орієнтовно наступного тижня</span></li>
+            <li>Фото рентгенів, приклади ускладнень, 3D-матеріали <span>· за наявності</span></li>
+            <li>Другий набір даних <span>· узгоджуємо з Product Owner</span></li>
+            <li>Референси й концепт дизайну <span>· надає Product Owner</span></li>
+            <li>Відповідь лікаря на запит <span>· до 2 днів</span></li>
           </ul>
         </div>
       </div>
@@ -408,47 +412,30 @@
       <div class="step on"><b>4</b>Запис → відео</div>
       <div class="crit">критерій: вимірювані критерії успіху</div>
     </div>
-    <h1>Успіх оцінюємо за чотирма метриками, по одній на кожну роль</h1>
+    <h1>Чотири метрики успіху мають базову лінію; цілі погодив Product Owner</h1>
     <div class="body" style="top:184px">
       <div class="crit-grid">
+        <div>
         <table>
           <tr><th>Метрика</th><th>Власник</th><th>Базова лінія</th><th>Ціль</th></tr>
-          <tr>
-            <td>Частка правок лектора</td>
-            <td>Агенти знань</td>
-            <td><div class="todo inline">перший прогін</div></td>
-            <td><div class="todo inline">ціль</div></td>
-          </tr>
-          <tr>
-            <td>Час циклу і вартість запуску</td>
-            <td>Архітектура</td>
-            <td>вручну: дні або тижні (оцінка) <div class="todo inline" style="margin-top:6px">виміряти</div></td>
-            <td><div class="todo inline">ціль</div></td>
-          </tr>
-          <tr>
-            <td>Швидкість відповіді лікарів</td>
-            <td>Product Owner</td>
-            <td><div class="todo inline">з інтерв'ю</div></td>
-            <td><div class="todo inline">ціль</div></td>
-          </tr>
-          <tr>
-            <td>Частка браку в монтажі</td>
-            <td>Медіа-конвеєр</td>
-            <td><div class="todo inline">ручний монтаж</div></td>
-            <td><div class="todo inline">ціль</div></td>
-          </tr>
+          <tr><td>Частка правок лектора в каркасі</td><td>Агенти знань</td><td>&lt; 5 % тексту за 3 кола правок</td><td>&lt; 5 %</td></tr>
+          <tr><td>Час лікаря на перевірку</td><td>Агенти знань, PO</td><td>≈ 5 год загалом</td><td>зустріч ≤ 1 год, ≈ 100 слайдів за годину</td></tr>
+          <tr><td>Час циклу і вартість запуску</td><td>Архітектура</td><td>≈ 3 місяці; вартість не розкривається</td><td><div class="todo inline">ціль</div></td></tr>
+          <tr><td>Ручний монтаж на 1 год лекції</td><td>Медіа-конвеєр</td><td>≈ 4–5 год, монтує спеціаліст</td><td>0 год</td></tr>
         </table>
+        <p class="small" style="margin-top:12px">Базова лінія — чинний курс MeUP з ≈ 1 год відео. Це оцінки з досвіду Product Owner, а не результати вимірювання.</p>
+        </div>
         <div class="card g ready">
           <h2>MVP готовий, коли</h2>
           <ul>
-            <li>кожне медичне твердження має джерело або погодження лікаря</li>
+            <li>100 % медичних тверджень мають джерело або погодження лікаря; критичних без підтвердження — 0</li>
             <li>система працює на двох наборах даних, і людина поза командою запускає її за runbook</li>
             <li>Product Owner приймає відео без ручного монтажу</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">КРИТЕРІЇ v0.1 не затверджено, готуємо v0.2</span></span><span class="num">6 / 8</span><span class="logo">MeUP</span></div>
+    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">ЦІЛІ й критерії прийняв Product Owner 27.11</span></span><span class="num">6 / 8</span><span class="logo">MeUP</span></div>
   </section>
 
   <!-- 7. План на два спринти -->
@@ -479,13 +466,13 @@
           <h3>Кроки 3–4: презентація, зйомка, автомонтаж</h3>
           <div class="ms">
             <b>22.12</b><span>презентація і сценарій</span><i>Медіа-конвеєр</i>
-            <b>23.12</b><span>зйомка тестового розділу</span><i>PO, Медіа-конвеєр</i>
+            <b>23.12</b><span>зйомка розділу теорії</span><i>PO, Медіа-конвеєр</i>
             <b>02.01</b><span>змонтоване відео</span><i>Медіа-конвеєр</i>
             <b>06.01</b><span>runbook і передача системи</span><i>Архітектура</i>
           </div>
         </div>
       </div>
-      <div class="todo" style="margin-top:16px">Критичний шлях, чернетка: погодження каркаса лікарем 08.12 → презентація 22.12 → зйомка 23.12. Підтвердити план і дату зйомки. Дмитро Жданов.</div>
+      <p class="done" style="margin-top:18px"><b>Критичний шлях:</b> погодження каркаса лікарем 08.12 → презентація 22.12 → зйомка 23.12. Зйомку проводимо після другого демо, коли каркас погоджено; графік лектора узгоджуємо з планом команди.</p>
     </div>
     <div class="foot"><span>Демо 1 · 28.11.2026</span><span class="num">7 / 8</span><span class="logo">MeUP</span></div>
   </section>
@@ -504,22 +491,25 @@
       <div class="cols c3">
         <div class="card o risk">
           <h3>Хибні медичні твердження</h3>
+          <p style="font-size:15px;margin-bottom:8px;color:var(--ink)"><b>Власник:</b> Агенти знань</p>
           <p>Помилятися можуть і модель, і самі публікації: наявність посилання не гарантує правильності твердження.</p>
           <div class="fix">Шар походження для кожного твердження і погодження лікаря.</div>
         </div>
         <div class="card o risk">
           <h3>Надмірне навантаження на лікаря</h3>
+          <p style="font-size:15px;margin-bottom:8px;color:var(--ink)"><b>Власник:</b> Product Owner</p>
           <p>Якщо перевірка триває довше, ніж самостійна підготовка, система не дає користі.</p>
           <div class="fix">Вимірюємо сумарний час лікаря, враховуючи правки й перевірку.</div>
         </div>
         <div class="card o risk">
           <h3>Надмірний обсяг робіт</h3>
+          <p style="font-size:15px;margin-bottom:8px;color:var(--ink)"><b>Власник:</b> Архітектура</p>
           <p>Великі презентації та повністю автоматичний монтаж неможливо реалізувати за два спринти.</p>
           <div class="fix">Пробний запуск на 3–5 джерелах; монтаж спершу за правилами, далі розширюємо.</div>
         </div>
       </div>
     </div>
-    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">ІЗ ЗУСТРІЧІ 26.11: власників ризиків не призначено</span></span><span class="num">8 / 8</span><span class="logo">MeUP</span></div>
+    <div class="foot"><span>Демо 1 · 28.11.2026 · <span class="tag">ВЛАСНИКІВ призначено за ролями 27.11</span></span><span class="num">8 / 8</span><span class="logo">MeUP</span></div>
   </section>
 
   <!-- Z1. Запасний: артефакти за ролями -->
@@ -556,7 +546,7 @@
             <li>Презентація</li><li>Сценарій лектора</li><li>Запис зйомки</li>
             <li>Транскрипція з таймкодами</li><li>План склейки</li><li>Відео розділу</li>
           </ul>
-          <div class="met">Метрика: частка браку в монтажі</div>
+          <div class="met">Метрика: години ручного монтажу</div>
         </div>
       </div>
     </div>
